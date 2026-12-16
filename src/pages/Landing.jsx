@@ -18,7 +18,7 @@ export default function Landing() {
   return (
     <div className="landing">
       <header className="landing-nav">
-        <Link to="/" className="brand">BoardRoom 3D</Link>
+        <Link to="/" className="brand">BoardRoom</Link>
         <nav aria-label="Primary">
           <a href="#modules">Modules</a>
           <a href="#how">How it works</a>
