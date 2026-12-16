@@ -93,7 +93,7 @@ export default function ScrollHero() {
             </motion.p>
             <motion.div className="row" {...fadeUp(1.1)}>
               <Link className="btn gold big" to="/app">Get started</Link>
-              <a className="btn big" href="#workflow">See how it works</a>
+              <a className="btn big" href="#how">See how it works</a>
             </motion.div>
           </motion.div>
 
@@ -120,16 +120,6 @@ export default function ScrollHero() {
         </div>
       </section>
 
-      {/* reduced-motion users get a normal grid instead of the scroll show */}
-      {reduced && (
-        <section id="modules" className="lsection">
-          <h2>Everything a board needs</h2>
-          <p className="lsub">Seven connected modules, one source of truth.</p>
-          <ul className="mgrid2 plain">
-            {modules.map((m, i) => <li key={m.path}><CardBody m={m} i={i} stat={stats[m.path]} /></li>)}
-          </ul>
-        </section>
-      )}
     </>
   )
 }

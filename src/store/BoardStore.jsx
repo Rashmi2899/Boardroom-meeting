@@ -36,6 +36,7 @@ function reducer(s, a) {
     }
     case 'item/save': return { ...s, [a.key]: s[a.key].some((i) => i.id === a.item.id) ? s[a.key].map((i) => (i.id === a.item.id ? a.item : i)) : [...s[a.key], a.item] }
     case 'item/delete': return { ...s, [a.key]: s[a.key].filter((i) => i.id !== a.id) }
+    case 'item/status': return { ...s, [a.key]: s[a.key].map((i) => (i.id === a.id ? { ...i, status: a.status } : i)) }
     case 'reset': return seed()
     default: return s
   }
@@ -58,6 +59,10 @@ export function BoardProvider({ children }) {
     moveAgendaItem: (id, dir) => dispatch({ type: 'agenda/move', id, dir }),
     saveItem: (key, item) => dispatch({ type: 'item/save', key, item: { ...item, id: item.id || uid() } }),
     deleteItem: (key, id) => dispatch({ type: 'item/delete', key, id }),
+    addDecision: (decision) => dispatch({ type: 'item/save', key: 'decisions', item: { ...decision, id: decision.id || uid() } }),
+    setDecisionStatus: (id, status) => dispatch({ type: 'item/status', key: 'decisions', id, status }),
+    addAction: (action) => dispatch({ type: 'item/save', key: 'actions', item: { ...action, id: action.id || uid(), status: 'pending' } }),
+    setActionStatus: (id, status) => dispatch({ type: 'item/status', key: 'actions', id, status }),
     resetData: () => dispatch({ type: 'reset' }),
   }), [])
 

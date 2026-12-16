@@ -1,16 +1,18 @@
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 
-// Fade + slide up when scrolled into view
-export default function Reveal({ children, delay = 0, y = 28, className }) {
+export default function Reveal({ children, delay = 0, y = 24, as = 'div', className }) {
+  const reduce = useReducedMotion()
+  const Tag = motion[as]
+
   return (
-    <motion.div
+    <Tag
       className={className}
-      initial={{ opacity: 0, y }}
+      initial={reduce ? false : { opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: reduce ? 0 : 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
-    </motion.div>
+    </Tag>
   )
 }

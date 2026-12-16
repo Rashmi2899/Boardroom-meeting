@@ -1,0 +1,30 @@
+:root {
+  /* colours */
+  --bg: #f6ecdd;
+  --surface: #fffaf1;
+  --surface-2: #f1e3cb;
+  --border: #e2cfb0;
+  --text: #3b2f22;
+  --muted: #8a7760;
+  --primary: #b5621f;
+  --success: #4f8f5c;
+  --warning: #c98a2b;
+  --danger: #c4584a;
+
+  /* spacing scale */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px;
+  --s5: 24px; --s6: 32px; --s7: 48px;
+
+  /* shape */
+  --radius: 12px;
+  --shadow: 0 6px 24px rgba(90, 60, 30, .12);
+
+  /* type */
+  --font: 'Inter', system-ui, sans-serif;
+  --fs-sm: .875rem; --fs-md: 1rem; --fs-lg: 1.25rem; --fs-xl: 2rem;
+
+  /* layout */
+  --sidebar-w: 240px;
+  --topbar-h: 64px;
+  --content-max: 1200px;
+}

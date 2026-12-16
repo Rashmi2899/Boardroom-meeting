@@ -9,7 +9,7 @@ export default function Layout() {
   const { resetData } = useBoard()
 
   return (
-    <div className="layout">
+    <div className="app">
       <a href="#main" className="skip">Skip to content</a>
       <motion.aside
         className="sidebar"
@@ -48,20 +48,23 @@ export default function Layout() {
         <Link to="/" className="home-link">← Back to home</Link>
       </motion.aside>
 
-      <main id="main" tabIndex={-1}>
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={location.pathname}
-            className="route-wrap"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.3 }}
-          >
-            {outlet}
-          </motion.div>
-        </AnimatePresence>
-      </main>
+      <div className="app-main">
+        <header className="topbar">BoardRoom</header>
+        <main id="main" className="content" tabIndex={-1}>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={location.pathname}
+              className="route-wrap"
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.3 }}
+            >
+              {outlet}
+            </motion.div>
+          </AnimatePresence>
+        </main>
+      </div>
     </div>
   )
 }

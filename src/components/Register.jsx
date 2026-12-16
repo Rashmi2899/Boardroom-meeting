@@ -23,7 +23,7 @@ export default function Register({ name, noun, fields, statuses, blank, statusOf
   const select = (key, label, options) => (
     <label>{label}<select value={f[key]} onChange={(e) => setF({ ...f, [key]: e.target.value })}>{options.map(([v, t]) => <option key={v} value={v}>{t}</option>)}</select></label>
   )
-  return (
+  return ( 
     <>
       <form className="card form" onSubmit={submit} noValidate>
         <h3>{f.id ? `Edit ${noun}` : `Add ${noun}`}</h3>
